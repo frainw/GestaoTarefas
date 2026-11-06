@@ -31,13 +31,13 @@ namespace ProtoTask.GUI
 				{
 					Usuario usuario = new Usuario
 					{
-						UsuarioName = txtUsuario.Text,
-						Password = txtSenha.Text,
+						UsuarioApelido = txtUsuario.Text,
+						Senha = txtSenha.Text,
 					};
 
 
 
-					if (usuarioRepository.UsuarioExiste(usuario) == false)
+					if (usuarioRepository.IsUsuarioExist(usuario) == false)
 					{
 						DialogResult resultado = MessageBox.Show(
 							"Usuario nâo registrado registrar?",
@@ -64,7 +64,7 @@ namespace ProtoTask.GUI
 					}
 					else
 					{
-						if (usuarioRepository.SenhaCorreta(usuario) == true)
+						if (usuarioRepository.IsSenhaCorrect(usuario) == true)
 						{
 							this.Hide();
 							FormPrincipal.Instance(this, usuarioRepository.FindByUsuario(usuario).Id).Show();

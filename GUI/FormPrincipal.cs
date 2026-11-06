@@ -26,7 +26,7 @@ namespace ProtoTask
 			//Atribundo valor nas variaveis
 			_ultimoUsuarioId = ultimoLogin;
 			_login = formLogin;
-			tlsUsuario.Text = $"Login: {new UsuarioRepository().FindById(_ultimoUsuarioId).UsuarioName} || Data: {DateTime.Now}";
+			tlsUsuario.Text = $"Login: {new UsuarioRepository().FindById(_ultimoUsuarioId).UsuarioNome} || Data: {DateTime.Now}";
 			Recarregar();
 
 			//Configurando o Auto Completar

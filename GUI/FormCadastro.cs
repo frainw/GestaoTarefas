@@ -11,128 +11,145 @@ using System.Windows.Forms;
 
 namespace ProtoTask
 {
-	public partial class FormCadastro : Form
-	{
-		private static FormCadastro? _instance;
-		private FormLogin _login;
-		private Boolean visivel = false;
-		private FormCadastro(FormLogin formlogin)
-		{
-			_login = formlogin;
-			InitializeComponent();
-		}
-		public static FormCadastro GetCadastroInstance(FormLogin formlogin)
-		{
-			if (_instance == null || _instance.IsDisposed)
-			{
-				_instance = new FormCadastro(formlogin);
-			}
-			return _instance;
-		}
+    public partial class FormCadastro : Form
+    {
+        private static FormCadastro? _instance;
+        private FormLogin _login;
+        private Boolean visivel = false;
+        private FormCadastro(FormLogin formlogin)
+        {
+            _login = formlogin;
+            InitializeComponent();
+        }
+        public static FormCadastro GetCadastroInstance(FormLogin formlogin)
+        {
+            if (_instance == null || _instance.IsDisposed)
+            {
+                _instance = new FormCadastro(formlogin);
+            }
+            return _instance;
+        }
 
-		private void btnConfirmar_Click(object sender, EventArgs e)
-		{
-			try
-			{
-				if (!string.IsNullOrWhiteSpace(txtUsuario.Text) && !string.IsNullOrWhiteSpace(txtSenha.Text))
-				{
-					if (txtSenha.Text.Length >= 8) {
-						btnConfirmar.Enabled = false;
-						Usuario usuario = new Usuario
-						{
-							UsuarioName = txtUsuario.Text,
-							Password = txtSenha.Text,
-						};
+        private void btnConfirmar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (txtSenha.Text == txtConfSenha.Text)
+                {
+                    if (!string.IsNullOrWhiteSpace(txtNome.Text) && !string.IsNullOrWhiteSpace(txtUsuario.Text))
+                    {
+                        if (txtSenha.Text.Length >= 8)
+                        {
+                            btnConfirmar.Enabled = false;
+                            Usuario usuario = new Usuario
+                            {
+                                UsuarioApelido = txtUsuario.Text,
+                                Senha = txtSenha.Text,
+                                UsuarioNome = txtNome.Text
 
-						if (new UsuarioRepository().UsuarioExiste(usuario) == true)
-						{
+                            };
 
-							txtUsuario.Focus();
-							txtUsuario.SelectAll();
-							lblError.Text = "Usuario indisponivel tente outra combinação!!";
-							lblError.Visible = true;
-						}
-						else
-						{
+                            if (new UsuarioRepository().IsUsuarioExist(usuario) == true)
+                            {
 
-							new UsuarioRepository().Save(usuario);
-							this.Close();
-							txtSenha.Clear();
-							txtUsuario.Clear();
-							_login.ResultadoCadastro = DialogResult.OK;
-							lblError.Visible = false;
-						}
-					}
-					else
-					{
+                                txtUsuario.Focus();
+                                txtUsuario.SelectAll();
+                                lblError.Text = "Usuario indisponivel tente outra combinação!!";
+                                lblError.Visible = true;
+                            }
+                            else
+                            {
 
-						lblError.Text = "Senha deve ter pelo menos 8 caracteres!!!";
-						lblError.Visible = true;
-						txtSenha.Clear();
-						txtUsuario.Focus();
-						txtUsuario.SelectAll();
-					}
-				}
-				else
-				{
-					lblError.Text = "Preencha todos os campos!!!";
-					lblError.Visible = true;
-				}
-			}
-			finally
-			{
-				btnConfirmar.Enabled = true;
-			}
-		}
+                                new UsuarioRepository().Save(usuario);
+                                this.Close();
+                                txtUsuario.Clear();
+                                txtSenha.Clear();
+                                _login.ResultadoCadastro = DialogResult.OK;
+                                lblError.Visible = false;
+                            }
+                        }
+                        else
+                        {
 
-		private void btnLimpar_Click(object sender, EventArgs e)
-		{
-			txtSenha.Clear();
-			txtUsuario.Clear();
-			txtUsuario.Focus();
-			lblError.Visible = false;
-		}
+                            lblError.Text = "Senha deve ter pelo menos 8 caracteres!!!";
+                            lblError.Visible = true;
+                            txtConfSenha.Clear();
+                            txtSenha.Focus();
+                            txtSenha.SelectAll();
+                        }
+                    }
+                    else
+                    {
+                        lblError.Text = "Preencha todos os campos!!!";
+                        lblError.Visible = true;
+                    }
+                }
+                else
+                {
+                    lblError.Text = "Senhas não conferem!!!";
+                    lblError.Visible = true;
+                    txtSenha.SelectAll();
+                    txtSenha.Focus();
+                    txtConfSenha.Clear();
+                }
+            }
+            finally
+            {
+                btnConfirmar.Enabled = true;
+            }
+        }
 
-		private void btnCancelar_Click(object sender, EventArgs e)
-		{
-			this.Close();
-			txtSenha.Clear();
-			txtUsuario.Clear();
-			_login.ResultadoCadastro = DialogResult.OK;
-		}
+        private void btnLimpar_Click(object sender, EventArgs e)
+        {
+            txtUsuario.Clear();
+            txtNome.Clear();
+            txtConfSenha.Clear();
+            txtSenha.Clear();
+            txtNome.Focus();
+            lblError.Visible = false;
+        }
 
-		private void txtUsuario_KeyDown(object sender, KeyEventArgs e)
-		{
-			if (e.KeyCode == Keys.Enter)
-			{
-				txtSenha.Focus();
-			}
-		}
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            
+            txtUsuario.Clear();
+            txtNome.Clear();
+            txtConfSenha.Clear();
+            txtSenha.Clear();
+            this.Close();
+            _login.ResultadoCadastro = DialogResult.OK;
+        }
 
-		private void txtSenha_KeyDown(object sender, KeyEventArgs e)
-		{
-			if (e.KeyCode == Keys.Enter)
-			{
-				btnConfirmar.Focus();
-			}
-		}
+        private void txtNome_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                txtUsuario.Focus();
+            }
+        }
+        private void txtUsuario_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                txtSenha.Focus();
+            }
 
-		private void btnRevelar_Click(object sender, EventArgs e)
-		{
-			
+        }
 
-			if (visivel == false)
-			{
-				txtSenha.UseSystemPasswordChar = false;
-				txtSenha.PasswordChar = '\0';
-				visivel = true;
-			}
-			else
-			{
-				txtSenha.UseSystemPasswordChar = true;
-				txtSenha.PasswordChar = '•';
-				visivel = false;
-			}
-		}
-	}
+        private void txtSenha_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                txtConfSenha.Focus();
+            }
+        }
+
+        private void txtConfSenha_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                btnConfirmar.Focus();
+            }
+        }
+    }
 }

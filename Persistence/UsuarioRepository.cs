@@ -35,25 +35,25 @@ namespace ProtoTask.Persistence
             }
 
         }
-        public bool UsuarioExiste(Usuario usuario) {
+        public bool IsUsuarioExist(Usuario usuario) {
             using (Repository repository = new Repository())
             {
-                return repository.Usuarios.Any(u => usuario.UsuarioName == u.UsuarioName);
+                return repository.Usuarios.Any(u => usuario.UsuarioApelido == u.UsuarioApelido);
             }
         }
 
-        public bool SenhaCorreta(Usuario usuario)
+        public bool IsSenhaCorrect(Usuario usuario)
         {
             using(Repository repository = new Repository())
             {
-                Usuario? usuario2 = repository.Usuarios.FirstOrDefault(u => u.UsuarioName == usuario.UsuarioName);
+                Usuario? usuario2 = repository.Usuarios.FirstOrDefault(u => u.UsuarioApelido == usuario.UsuarioApelido);
 
                 if(usuario2 == null)
                 {
                     return false;
                 }
 
-				return usuario.Password == usuario2.Password;
+				return usuario.Senha == usuario2.Senha;
 			}
         }
 
@@ -61,7 +61,7 @@ namespace ProtoTask.Persistence
         {
 			using (Repository repository = new Repository())
 			{
-                return repository.Usuarios.Where(u => u.UsuarioName == usuario.UsuarioName).FirstOrDefault();
+                return repository.Usuarios.Where(u => u.UsuarioApelido == usuario.UsuarioApelido).FirstOrDefault();
 			}
 		}
 
