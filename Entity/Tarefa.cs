@@ -8,11 +8,12 @@ namespace ProtoTask.Entity
     {
         public UInt32 Id {  get; set; }
         public String descricao;
-        public Boolean Concluida { get; set; }
-        public DateTime Limite { get; set; }
+        public DateTime inicioPrevisto { get; set; }
+        public DateTime terminoPrevisto { get; set; }
+        public DateTime? conclusaoEfetiva { get; set; }
         public UInt32 UsuarioAutorId { get; set; }
-		        
-		public String Descricao 
+        public Boolean Concluida => conclusaoEfetiva.HasValue;
+        public String Descricao 
         { 
             get 
             { 
@@ -29,7 +30,7 @@ namespace ProtoTask.Entity
         }
 		public override String ToString() { 
         
-            return $"{Descricao} [" + Limite.ToShortDateString() + "]";
+            return $"{Descricao} [" + terminoPrevisto.ToShortDateString() + "]";
         }
     }
 }

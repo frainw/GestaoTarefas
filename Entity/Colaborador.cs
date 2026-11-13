@@ -5,12 +5,12 @@ using System.Text;
 
 namespace ProtoTask.Entity
 {
-    public class Usuario
+    public class Colaborador
     {
         public UInt32 Id {  get; set; }
-        public String UsuarioApelido { get; set; }
+        public String ColaboradorApelido { get; set; }
         private String _senha;
-        public String UsuarioNome { get; set; }
+        public String ColaboradorUsuario { get; set; }
 
         public String Senha
         {
@@ -30,7 +30,7 @@ namespace ProtoTask.Entity
 
 		public override String ToString()
 		{
-			return $"{Id} \n Usuario: {UsuarioApelido} \n senha{_senha}";
+			return $"{Id} \n Usuario: {ColaboradorApelido} \n senha{_senha}";
 		}
 	}
 }

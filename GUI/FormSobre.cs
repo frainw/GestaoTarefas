@@ -13,8 +13,8 @@ namespace GestaoTarefas
 	public partial class FormSobre : Form
 	{
 		private static FormSobre? _instance;
-		private FormPrincipal _formPrincipal;
-		private FormSobre(FormPrincipal formPrincipal)
+		private FormTarefas _formPrincipal;
+		private FormSobre(FormTarefas formPrincipal)
 		{
 			_formPrincipal = formPrincipal;
 			InitializeComponent();
@@ -26,7 +26,7 @@ namespace GestaoTarefas
 	
 		}
 
-		public static FormSobre GetSobreInstance(FormPrincipal formPrincipal)
+		public static FormSobre GetSobreInstance(FormTarefas formPrincipal)
 		{
 			if (_instance == null || _instance.IsDisposed)
 			{

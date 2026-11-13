@@ -41,11 +41,11 @@ namespace ProtoTask
                         if (txtSenha.Text.Length >= 8)
                         {
                             btnConfirmar.Enabled = false;
-                            Usuario usuario = new Usuario
+                            Colaborador usuario = new Colaborador
                             {
-                                UsuarioApelido = txtUsuario.Text,
+                                ColaboradorApelido = txtUsuario.Text,
                                 Senha = txtSenha.Text,
-                                UsuarioNome = txtNome.Text
+                                ColaboradorUsuario = txtNome.Text
 
                             };
 

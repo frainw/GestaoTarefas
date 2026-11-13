@@ -1,4 +1,5 @@
-﻿using ProtoTask.Entity;
+﻿using GestaoTarefas.GUI;
+using ProtoTask.Entity;
 using ProtoTask.Persistence;
 using System;
 using System.Collections.Generic;
@@ -29,9 +30,9 @@ namespace ProtoTask.GUI
 
 				if (!string.IsNullOrWhiteSpace(txtUsuario.Text) && !string.IsNullOrWhiteSpace(txtSenha.Text))
 				{
-					Usuario usuario = new Usuario
+					Colaborador usuario = new Colaborador
 					{
-						UsuarioApelido = txtUsuario.Text,
+						ColaboradorApelido = txtUsuario.Text,
 						Senha = txtSenha.Text,
 					};
 
@@ -67,7 +68,7 @@ namespace ProtoTask.GUI
 						if (usuarioRepository.IsSenhaCorrect(usuario) == true)
 						{
 							this.Hide();
-							FormPrincipal.Instance(this, usuarioRepository.FindByUsuario(usuario).Id).Show();
+							FormPrincipal.GetInstance(this, usuario.Id).Show();
 							lblError.Visible = false;
 							txtSenha.Clear();
 							txtUsuario.Clear();

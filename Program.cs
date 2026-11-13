@@ -1,6 +1,7 @@
 using ProtoTask.Persistence;
 using ProtoTask.Entity;
 using ProtoTask.GUI;
+using GestaoTarefas.GUI;
 
 
 namespace ProtoTask

@@ -9,7 +9,7 @@ namespace ProtoTask.Persistence
 {
     internal class UsuarioRepository
     {
-        public void Save(Usuario usuario)
+        public void Save(Colaborador usuario)
         {
             try
             {
@@ -35,18 +35,18 @@ namespace ProtoTask.Persistence
             }
 
         }
-        public bool IsUsuarioExist(Usuario usuario) {
+        public bool IsUsuarioExist(Colaborador usuario) {
             using (Repository repository = new Repository())
             {
-                return repository.Usuarios.Any(u => usuario.UsuarioApelido == u.UsuarioApelido);
+                return repository.Usuarios.Any(u => usuario.ColaboradorApelido == u.ColaboradorApelido);
             }
         }
 
-        public bool IsSenhaCorrect(Usuario usuario)
+        public bool IsSenhaCorrect(Colaborador usuario)
         {
             using(Repository repository = new Repository())
             {
-                Usuario? usuario2 = repository.Usuarios.FirstOrDefault(u => u.UsuarioApelido == usuario.UsuarioApelido);
+                Colaborador? usuario2 = repository.Usuarios.FirstOrDefault(u => u.ColaboradorApelido == usuario.ColaboradorApelido);
 
                 if(usuario2 == null)
                 {
@@ -57,15 +57,15 @@ namespace ProtoTask.Persistence
 			}
         }
 
-		public Usuario? FindByUsuario(Usuario usuario)
+		public Colaborador? FindByUsuario(Colaborador usuario)
         {
 			using (Repository repository = new Repository())
 			{
-                return repository.Usuarios.Where(u => u.UsuarioApelido == usuario.UsuarioApelido).FirstOrDefault();
+                return repository.Usuarios.Where(u => u.ColaboradorApelido == usuario.ColaboradorApelido).FirstOrDefault();
 			}
 		}
 
-		public Usuario? FindById(UInt32 Id )
+		public Colaborador? FindById(UInt32 Id )
         {
             using(Repository repository = new Repository())
             {
