@@ -64,14 +64,14 @@ namespace ProtoTask.Persistence
             }
         }
 
-        public List<Tarefa> FindByChecked(bool marcado)
+        public List<Tarefa> FindByChecked()
         {
 
             try
             {
                 using (Repository repository = new())
                 {
-                    return repository.Tarefas.Where(t => t.Concluida == marcado).ToList();
+                    return repository.Tarefas.Where(t => t.ConclusaoEfetiva.HasValue).ToList();
                 }
             }
             catch (Exception)

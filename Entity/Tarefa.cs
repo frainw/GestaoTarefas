@@ -7,17 +7,17 @@ namespace ProtoTask.Entity
     public class Tarefa
     {
         public UInt32 Id {  get; set; }
-        public String descricao;
-        public DateTime inicioPrevisto { get; set; }
-        public DateTime terminoPrevisto { get; set; }
-        public DateTime? conclusaoEfetiva { get; set; }
+        private String _descricao;
+        public DateTime InicioPrevisto { get; set; }
+        public DateTime TerminoPrevisto { get; set; }
+        public DateTime? ConclusaoEfetiva { get; set; }
         public UInt32 UsuarioAutorId { get; set; }
-        public Boolean Concluida => conclusaoEfetiva.HasValue;
+        public Boolean Concluida => ConclusaoEfetiva.HasValue;
         public String Descricao 
         { 
             get 
             { 
-                return descricao; 
+                return _descricao; 
             } 
             set 
             {
@@ -25,12 +25,12 @@ namespace ProtoTask.Entity
                 {
                     throw new ArgumentException("Descrição deve ter entre 3 e 100 caracteres");
                 }
-                descricao = value;
+                _descricao = value;
             } 
         }
 		public override String ToString() { 
         
-            return $"{Descricao} [" + terminoPrevisto.ToShortDateString() + "]";
+            return $"{Descricao} [" + InicioPrevisto.ToShortDateString() + "]";
         }
     }
 }

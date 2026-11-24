@@ -13,8 +13,10 @@ namespace ProtoTask
 		//Criando variaveis
 		private static FormTarefas? _instance;
 		private UInt32 _ultimoUsuarioId;
-
+        private readonly TarefaRepository _tarefaRepository = new();        
 		private AutoCompleteStringCollection listaSugestoes = new AutoCompleteStringCollection();
+        private bool _atualizandoCheckBox;
+
 
 		private FormTarefas(UInt32 ultimoLogin)
 		{
@@ -68,12 +70,15 @@ namespace ProtoTask
 			if (radNaoConcluidas.Checked)
 			{
 
-				foreach (Tarefa tarefa in new TarefaRepository().FindByChecked(false))
+				foreach (Tarefa tarefa in new TarefaRepository().FindByChecked())
 				{
 					if (tarefa.UsuarioAutorId == _ultimoUsuarioId)
 					{
-						int index = clbTarefas.Items.Add(tarefa.ToString());
-						clbTarefas.SetItemChecked(index, false);
+						if(tarefa.Concluida == false)
+						{
+							int index = clbTarefas.Items.Add(tarefa.ToString());
+							clbTarefas.SetItemChecked(index, false);
+						}
 					}
 				}
 
@@ -89,7 +94,7 @@ namespace ProtoTask
 				Tarefa u = new Tarefa
 				{
 					Descricao = txtPesquisa.Text,
-					inicioPrevisto = dtpLimite.Value,
+					InicioPrevisto = dtpLimite.Value,
 					UsuarioAutorId = _ultimoUsuarioId
 				};
 
@@ -112,32 +117,26 @@ namespace ProtoTask
 
 		private void clbTarefas_ItemCheck(object sender, ItemCheckEventArgs e)
 		{
-			int selected = e.Index;
-			if (selected > -1)
-			{
-				bool estaMarcado = e.NewValue == CheckState.Checked;
-				var descricao = clbTarefas.Items[selected].ToString();
+            if (_atualizandoCheckBox || e.Index < 0)
+                return;
 
-				TarefaRepository tarefaRepository = new TarefaRepository();
+            if (clbTarefas.Items[e.Index] is not Tarefa tarefa)
+                return;
 
-				foreach (Tarefa tarefa in tarefaRepository.FindAll())
-				{
-					if (descricao == tarefa.ToString())
-					{
-						if (tarefa.conclusaoEfetiva == null) {
-							tarefa.conclusaoEfetiva = DateTime.Now;
-							tarefaRepository.Save(tarefa);
-							break;
-						}
-						else
-						{
-							MessageBox.Show("tarefas ja concluida");
-							break;
-						}
-					}
-				}
-			}
-		}
+            if (e.NewValue == CheckState.Checked)
+            {
+                if (tarefa.ConclusaoEfetiva == null)
+                {
+                    tarefa.ConclusaoEfetiva = DateTime.Now;
+                    _tarefaRepository.Save(tarefa);
+                }
+            }
+            else if (e.NewValue == CheckState.Unchecked)
+            {
+                tarefa.ConclusaoEfetiva = null;
+                _tarefaRepository.Save(tarefa);
+            }
+        }
 
 
 
@@ -172,7 +171,7 @@ namespace ProtoTask
 				}
 				if (radNaoConcluidas.Checked)
 				{
-					foreach (Tarefa tarefa in new TarefaRepository().FindByChecked(false))
+					foreach (Tarefa tarefa in new TarefaRepository().FindByChecked())
 					{
 						if (tarefa.UsuarioAutorId == _ultimoUsuarioId && tarefa.Descricao.ToLower().Contains(txtPesquisa.Text.ToLower()))
 						{
