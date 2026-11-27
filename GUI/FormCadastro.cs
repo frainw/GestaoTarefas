@@ -1,6 +1,6 @@
-﻿using ProtoTask.Entity;
-using ProtoTask.GUI;
-using ProtoTask.Persistence;
+﻿using GestaoTarefas.Entity;
+using GestaoTarefas.GUI;
+using GestaoTarefas.Persistence;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +9,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace ProtoTask
+namespace GestaoTarefas.GUI
 {
     public partial class FormCadastro : Form
     {
@@ -49,7 +49,7 @@ namespace ProtoTask
 
                             };
 
-                            if (new UsuarioRepository().IsUsuarioExist(usuario) == true)
+                            if (new ColaboradorRepository().(usuario) == true)
                             {
 
                                 txtUsuario.Focus();
@@ -60,7 +60,7 @@ namespace ProtoTask
                             else
                             {
 
-                                new UsuarioRepository().Save(usuario);
+                                new ColaboradorRepository().Save(usuario);
                                 this.Close();
                                 txtUsuario.Clear();
                                 txtSenha.Clear();

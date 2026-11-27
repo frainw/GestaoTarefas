@@ -1,28 +1,30 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProtoTask.Entity;
+using GestaoTarefas.Entity;
+using GestaoTarefas.Persistence;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Linq;
+using ProtoTask.Persistence;
 
-namespace ProtoTask.Persistence
+namespace GestaoTarefas.Persistence
 {
-    internal class UsuarioRepository
+    internal class ColaboradorRepository
     {
-        public void Save(Colaborador usuario)
+        public void Save(Colaborador colaborador)
         {
             try
             {
                 using (Repository repository = new Repository())
                 {
-                    if (usuario.Id == 0)
+                    if (colaborador.Id == 0)
                     {
                         
-						repository.Usuarios.Add(usuario);
+						repository.Colaboradores.Add(colaborador);
                     }
                     else
                     {
-                        repository.Usuarios.Entry(usuario).State = EntityState.Modified;
+                        repository.Colaboradores.Entry(colaborador).State = EntityState.Modified;
                     }
 
                     repository.SaveChanges();
@@ -38,7 +40,7 @@ namespace ProtoTask.Persistence
         public bool IsUsuarioExist(Colaborador usuario) {
             using (Repository repository = new Repository())
             {
-                return repository.Usuarios.Any(u => usuario.ColaboradorApelido == u.ColaboradorApelido);
+                return repository.Colaboradores.Any(u => usuario.ColaboradorUsuario == u.ColaboradorUsuario);
             }
         }
 
@@ -46,7 +48,7 @@ namespace ProtoTask.Persistence
         {
             using(Repository repository = new Repository())
             {
-                Colaborador? usuario2 = repository.Usuarios.FirstOrDefault(u => u.ColaboradorApelido == usuario.ColaboradorApelido);
+                Colaborador? usuario2 = repository.Colaboradores.FirstOrDefault(u => u.ColaboradorApelido == usuario.ColaboradorUsuario);
 
                 if(usuario2 == null)
                 {
@@ -61,7 +63,7 @@ namespace ProtoTask.Persistence
         {
 			using (Repository repository = new Repository())
 			{
-                return repository.Usuarios.Where(u => u.ColaboradorApelido == usuario.ColaboradorApelido).FirstOrDefault();
+                return repository.Colaboradores.Where(u => u.ColaboradorApelido == usuario.ColaboradorNome).FirstOrDefault();
 			}
 		}
 
@@ -69,7 +71,7 @@ namespace ProtoTask.Persistence
         {
             using(Repository repository = new Repository())
             {
-                return repository.Usuarios.Where(u => u.Id == Id).FirstOrDefault();
+                return repository.Colaboradores.Where(u => u.Id == Id).FirstOrDefault();
             }
         }
 	}

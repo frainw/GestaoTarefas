@@ -1,4 +1,4 @@
-﻿namespace ProtoTask.GUI
+﻿namespace GestaoTarefas.GUI
 {
     partial class FormLogin
     {

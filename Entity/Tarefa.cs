@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ProtoTask.Entity
+namespace GestaoTarefas.Entity
 {
     public class Tarefa
     {
@@ -21,7 +21,7 @@ namespace ProtoTask.Entity
             } 
             set 
             {
-                if (value.Length < 3 || value.Length > 100)
+                if (value.Length < 3 && value.Length > 100)
                 {
                     throw new ArgumentException("Descrição deve ter entre 3 e 100 caracteres");
                 }

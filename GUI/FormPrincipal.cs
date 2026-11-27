@@ -1,5 +1,5 @@
-﻿using ProtoTask;
-using ProtoTask.GUI;
+﻿using GestaoTarefas.Entity;
+using GestaoTarefas.Persistence;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

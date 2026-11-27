@@ -1,4 +1,4 @@
-﻿namespace GestaoTarefas
+﻿namespace GestaoTarefas.GUI
 {
     partial class FormSobre
     {

@@ -1,4 +1,4 @@
-﻿namespace ProtoTask
+﻿namespace GestaoTarefas.GUI
 {
 	partial class FormCadastro
 	{

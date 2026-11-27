@@ -1,6 +1,6 @@
 ﻿using GestaoTarefas.GUI;
-using ProtoTask.Entity;
-using ProtoTask.Persistence;
+using GestaoTarefas.Persistence;
+using GestaoTarefas.Entity;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -10,7 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows.Forms;
 
-namespace ProtoTask.GUI
+namespace GestaoTarefas.GUI
 {
 	public partial class FormLogin : Form
 	{
@@ -26,11 +26,11 @@ namespace ProtoTask.GUI
 			try
 			{
 				btnEntrar.Enabled = false;
-				UsuarioRepository usuarioRepository = new UsuarioRepository();
+				ColaboradorRepository colaboradorRepository = new ColaboradorRepository();
 
 				if (!string.IsNullOrWhiteSpace(txtUsuario.Text) && !string.IsNullOrWhiteSpace(txtSenha.Text))
 				{
-					Colaborador usuario = new Colaborador
+					Colaborador colaborador = new Colaborador
 					{
 						ColaboradorApelido = txtUsuario.Text,
 						Senha = txtSenha.Text,
@@ -38,7 +38,7 @@ namespace ProtoTask.GUI
 
 
 
-					if (usuarioRepository.IsUsuarioExist(usuario) == false)
+					if (colaboradorRepository.IsUsuarioExist(colaborador) == false)
 					{
 						DialogResult resultado = MessageBox.Show(
 							"Usuario nâo registrado registrar?",
@@ -65,10 +65,10 @@ namespace ProtoTask.GUI
 					}
 					else
 					{
-						if (usuarioRepository.IsSenhaCorrect(usuario) == true)
+						if (colaboradorRepository.IsSenhaCorrect(colaborador) == true)
 						{
 							this.Hide();
-							FormPrincipal.GetInstance(this, usuario.Id).Show();
+							FormPrincipal.GetInstance(this, colaborador.Id).Show();
 							lblError.Visible = false;
 							txtSenha.Clear();
 							txtUsuario.Clear();

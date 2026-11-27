@@ -3,14 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ProtoTask.Entity
+namespace GestaoTarefas.Entity
 {
     public class Colaborador
     {
         public UInt32 Id {  get; set; }
-        public String ColaboradorApelido { get; set; }
-        private String _senha;
         public String ColaboradorUsuario { get; set; }
+        private String _senha;
+        public String ColaboradorNome { get; set; }
 
         public String Senha
         {
@@ -30,7 +30,7 @@ namespace ProtoTask.Entity
 
 		public override String ToString()
 		{
-			return $"{Id} \n Usuario: {ColaboradorApelido} \n senha{_senha}";
+			return $"{Id} \n Usuario: {ColaboradorUsuario} \n senha{_senha}";
 		}
 	}
 }
