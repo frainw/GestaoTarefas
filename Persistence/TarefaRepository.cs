@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ProtoTask.Entity;
+using GestaoTarefas.Entity;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -80,13 +80,42 @@ namespace ProtoTask.Persistence
             }
         }
 
-        public String[] FindByAuthor(UInt32 Id)
+        public String[] FindByAuthor(Colaborador colaborador)
         {
             using(Repository repository = new Repository())
             {
-                return repository.Tarefas.Where(t => t.UsuarioAutorId == Id).Select(t => t.Descricao.ToString()).ToArray();
+                return repository.Tarefas.Where(t => t.GerenteAuthorId == colaborador.Id).Select(t => t.Descricao.ToString()).ToArray();
             }
         }
+
+        public List<Tarefa> FindByColaboration(Colaborador colaborador)
+        {
+            try
+            {
+                using(Repository repository = new Repository())
+                {
+                    return repository.Tarefas.Where(t => t.ColaboradorId == colaborador.Id || t.ColaboradorId == colaborador.Id).ToList();
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<Tarefa> FindbyProjetoName(string projetoname)
+        {
+			try
+			{
+				using (Repository repository = new Repository())
+				{
+					return repository.Tarefas.Where(t => t.ProjetoPertencente.Nome == projetoname).ToList();
+				}
+			}
+			catch (Exception)
+			{
+				throw;
+			}
+		}
 
     }
 }

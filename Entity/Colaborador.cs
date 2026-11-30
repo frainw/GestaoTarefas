@@ -2,17 +2,23 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GestaoTarefas.Entity
 {
     public class Colaborador
     {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public UInt32 Id {  get; set; }
         public String ColaboradorUsuario { get; set; }
         private String _senha;
         public String ColaboradorNome { get; set; }
-
-        public String Senha
+		public List<Projeto> ProjetosGerenciados { get; set; } = new();
+        public List<Projeto> ProjetosColaborados { get; set; } = new();
+        public List<Tarefa> Tarefas { get; set; } = new();
+		public String Senha
         {
             get
             {
@@ -30,7 +36,7 @@ namespace GestaoTarefas.Entity
 
 		public override String ToString()
 		{
-			return $"{Id} \n Usuario: {ColaboradorUsuario} \n senha{_senha}";
+			return $" Id: {Id} \n Usuario: {ColaboradorUsuario} \n Projetos totais: {ProjetosColaborados.Count() + ProjetosGerenciados.Count()}\n Projetos gerenciados: {ProjetosGerenciados.Count()}";
 		}
 	}
 }

@@ -44,16 +44,16 @@
 			panel1.Controls.Add(label3);
 			panel1.Controls.Add(label2);
 			panel1.Controls.Add(label1);
-			panel1.Location = new Point(12, 12);
+			panel1.Location = new Point(0, 0);
 			panel1.Name = "panel1";
-			panel1.Size = new Size(365, 334);
+			panel1.Size = new Size(660, 380);
 			panel1.TabIndex = 1;
 			// 
 			// btnVoltar
 			// 
-			btnVoltar.Location = new Point(287, 284);
+			btnVoltar.Location = new Point(12, 12);
 			btnVoltar.Name = "btnVoltar";
-			btnVoltar.Size = new Size(75, 23);
+			btnVoltar.Size = new Size(75, 27);
 			btnVoltar.TabIndex = 3;
 			btnVoltar.Text = "Voltar";
 			btnVoltar.UseVisualStyleBackColor = true;
@@ -61,20 +61,22 @@
 			// 
 			// label3
 			// 
+			label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
 			label3.AutoSize = true;
 			label3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			label3.Location = new Point(132, 199);
+			label3.Location = new Point(266, 245);
 			label3.Name = "label3";
-			label3.Size = new Size(94, 42);
+			label3.Size = new Size(98, 42);
 			label3.TabIndex = 2;
-			label3.Text = "Versão 0.0.1\r\n2026\r\n";
+			label3.Text = "Versão 1.6.0 \r\n2026\r\n";
 			label3.TextAlign = ContentAlignment.TopCenter;
 			// 
 			// label2
 			// 
+			label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
 			label2.AutoSize = true;
 			label2.Font = new Font("Segoe UI", 14F);
-			label2.Location = new Point(42, 123);
+			label2.Location = new Point(176, 169);
 			label2.Name = "label2";
 			label2.Size = new Size(281, 50);
 			label2.TabIndex = 1;
@@ -83,25 +85,24 @@
 			// 
 			// label1
 			// 
+			label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
 			label1.AutoSize = true;
 			label1.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold);
-			label1.Location = new Point(80, 57);
+			label1.Location = new Point(214, 103);
 			label1.Name = "label1";
 			label1.Size = new Size(210, 32);
 			label1.TabIndex = 0;
 			label1.Text = "Desenvolvido por:";
+			label1.Click += label1_Click;
 			// 
 			// FormSobre
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);
 			AutoScaleMode = AutoScaleMode.Font;
 			AutoSize = true;
-			ClientSize = new Size(389, 334);
+			ClientSize = new Size(661, 382);
 			Controls.Add(panel1);
-			FormBorderStyle = FormBorderStyle.FixedSingle;
 			Icon = (Icon)resources.GetObject("$this.Icon");
-			MaximumSize = new Size(405, 373);
-			MinimumSize = new Size(405, 0);
 			Name = "FormSobre";
 			Text = "Sobre nós";
 			FormClosing += FormSobre_FormClosing;

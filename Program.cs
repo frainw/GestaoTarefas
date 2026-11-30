@@ -1,10 +1,11 @@
-using ProtoTask.Persistence;
-using ProtoTask.Entity;
-using ProtoTask.GUI;
+using GestaoTarefas.Persistence;
+using GestaoTarefas.Entity;
 using GestaoTarefas.GUI;
+using ProtoTask;
 
 
-namespace ProtoTask
+
+namespace GestaoTarefas
 {
     internal static class Program
     {

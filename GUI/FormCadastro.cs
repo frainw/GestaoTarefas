@@ -43,13 +43,13 @@ namespace GestaoTarefas.GUI
                             btnConfirmar.Enabled = false;
                             Colaborador usuario = new Colaborador
                             {
-                                ColaboradorApelido = txtUsuario.Text,
+                                ColaboradorNome = txtNome.Text,
                                 Senha = txtSenha.Text,
-                                ColaboradorUsuario = txtNome.Text
+                                ColaboradorUsuario = txtUsuario.Text
 
-                            };
+							};
 
-                            if (new ColaboradorRepository().(usuario) == true)
+                            if (new ColaboradorRepository().FindByColaborador(usuario) == usuario)
                             {
 
                                 txtUsuario.Focus();

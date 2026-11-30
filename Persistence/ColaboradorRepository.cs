@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using GestaoTarefas.Entity;
 using GestaoTarefas.Persistence;
 using System;
@@ -17,26 +17,40 @@ namespace GestaoTarefas.Persistence
             {
                 using (Repository repository = new Repository())
                 {
-                    if (colaborador.Id == 0)
-                    {
-                        
-						repository.Colaboradores.Add(colaborador);
-                    }
-                    else
-                    {
-                        repository.Colaboradores.Entry(colaborador).State = EntityState.Modified;
-                    }
-
+                    SaveInternal(colaborador, repository);
                     repository.SaveChanges();
                 }
-
             }
             catch (Exception)
             {
                 throw;
             }
-
         }
+
+        public void Save(Colaborador colaborador, Repository repository)
+        {
+            try
+            {
+                SaveInternal(colaborador, repository);
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        private void SaveInternal(Colaborador colaborador, Repository repository)
+        {
+            if (colaborador.Id == 0)
+            {
+                repository.Colaboradores.Add(colaborador);
+            }
+            else
+            {
+                repository.Colaboradores.Entry(colaborador).State = EntityState.Modified;
+            }
+        }
+
         public bool IsUsuarioExist(Colaborador usuario) {
             using (Repository repository = new Repository())
             {
@@ -48,7 +62,7 @@ namespace GestaoTarefas.Persistence
         {
             using(Repository repository = new Repository())
             {
-                Colaborador? usuario2 = repository.Colaboradores.FirstOrDefault(u => u.ColaboradorApelido == usuario.ColaboradorUsuario);
+                Colaborador? usuario2 = repository.Colaboradores.FirstOrDefault(u => u.ColaboradorUsuario == usuario.ColaboradorUsuario);
 
                 if(usuario2 == null)
                 {
@@ -59,19 +73,33 @@ namespace GestaoTarefas.Persistence
 			}
         }
 
-		public Colaborador? FindByUsuario(Colaborador usuario)
+		public Colaborador? FindByColaborador(Colaborador usuario)
         {
 			using (Repository repository = new Repository())
 			{
-                return repository.Colaboradores.Where(u => u.ColaboradorApelido == usuario.ColaboradorNome).FirstOrDefault();
+                return repository.Colaboradores.Where(u => u.ColaboradorUsuario == usuario.ColaboradorUsuario).FirstOrDefault();
 			}
 		}
+        public Colaborador? FindByUsuario(String usuario)
+        {
+            using(Repository repository = new Repository())
+            {
+                return repository.Colaboradores.Where(u => u.ColaboradorUsuario == usuario).FirstOrDefault();
+            }
+        }
 
 		public Colaborador? FindById(UInt32 Id )
         {
             using(Repository repository = new Repository())
             {
                 return repository.Colaboradores.Where(u => u.Id == Id).FirstOrDefault();
+            }
+        }
+        public static List<Colaborador> FindAll()
+        {
+            using(Repository repository = new Repository())
+            {
+                return repository.Colaboradores.ToList();
             }
         }
 	}

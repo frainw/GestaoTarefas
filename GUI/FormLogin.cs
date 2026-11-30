@@ -32,7 +32,7 @@ namespace GestaoTarefas.GUI
 				{
 					Colaborador colaborador = new Colaborador
 					{
-						ColaboradorApelido = txtUsuario.Text,
+						ColaboradorUsuario = txtUsuario.Text,
 						Senha = txtSenha.Text,
 					};
 
@@ -68,7 +68,7 @@ namespace GestaoTarefas.GUI
 						if (colaboradorRepository.IsSenhaCorrect(colaborador) == true)
 						{
 							this.Hide();
-							FormPrincipal.GetInstance(this, colaborador.Id).Show();
+							FormPrincipal.GetInstance(this, colaboradorRepository.FindByColaborador(colaborador)).Show();
 							lblError.Visible = false;
 							txtSenha.Clear();
 							txtUsuario.Clear();
